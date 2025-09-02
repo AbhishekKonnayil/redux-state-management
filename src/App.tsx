@@ -1,14 +1,28 @@
-import { useState } from 'react'
-import './App.css'
+import { Box, Container, Typography } from "@mui/material";
+import "./App.css";
+import useHabitStore from "./store/store";
+import AddHabitForm from "./components/add-habit-form";
+import HabitList from "./components/habit-list";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const store = useHabitStore();
+  console.log(store);
 
   return (
     <>
-      <div>Abhishek</div>
+      <Container>
+        <Box>
+          <Typography variant="h2" component="h1" align="center">
+            Habit Tracker
+          </Typography>
+          {/* form */}
+          <AddHabitForm />
+          {/* list */}
+          <HabitList />
+        </Box>
+      </Container>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
